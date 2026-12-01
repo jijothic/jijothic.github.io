@@ -1,3 +1,25 @@
+/* ========================================
+   RESPONSIVE BASE STYLES
+   ======================================== */
+
+/* Mobile-first approach: Base styles for mobile */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Ensure images are responsive */
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
 .avatar-initials {
   display: inline-flex;
   align-items: center;
@@ -11815,4 +11837,688 @@ textarea::resizer {
   position: absolute;
   left: 3.5rem;
   top: 2rem;
+}
+
+
+/* ========================================
+   COMPREHENSIVE RESPONSIVE STYLES
+   ======================================== */
+
+/* Mobile viewport fix */
+@viewport {
+  width: device-width;
+}
+
+/* Base responsive utilities */
+* {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+/* Mobile First: Base styles (320px+) */
+/* ======================================== */
+
+/* Container responsive padding */
+.grid {
+  max-width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Typography responsive scaling */
+h1, .f1 {
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  line-height: 1.2;
+}
+
+h2, .f2 {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  line-height: 1.3;
+}
+
+h3, .f3 {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  line-height: 1.4;
+}
+
+/* Navigation responsive */
+nav {
+  padding: 1rem !important;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247, 247, 247, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+nav .itsmyname {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+}
+
+/* Grid responsive layout */
+.grid {
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  grid-auto-rows: 8px;
+}
+
+.grid-item {
+  width: 100%;
+  min-width: 0;
+}
+
+.grid-item-content {
+  padding: 1rem;
+}
+
+/* Work cards responsive */
+.work {
+  min-height: 7.5rem;
+  height: auto !important;
+  padding: 1.5rem !important;
+}
+
+.work img {
+  max-width: 60px;
+  height: auto;
+}
+
+.mazlo-phone,
+.dwell,
+.mercedes,
+.curadora,
+.rebox {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: 60px;
+  height: auto;
+}
+
+/* Quotes responsive */
+.quote {
+  padding: 1.25rem !important;
+  margin-bottom: 1rem;
+}
+
+.quote .line-clamp {
+  -webkit-line-clamp: 6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: 10rem;
+  transition: all 0.3s ease;
+}
+
+/* Resume/Availability banner */
+.resume {
+  flex-direction: column;
+  align-items: flex-start !important;
+  padding: 1.5rem !important;
+}
+
+.resume .marquee {
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+/* Odds & ends grid responsive */
+.odds-ends-grid {
+  grid-template-columns: repeat(8, 1fr) !important;
+  grid-template-rows: repeat(auto-fit, 2rem);
+  gap: 1rem;
+}
+
+.odds-ends:nth-child(1) {
+  grid-column: 1/9 !important;
+  grid-row: 1 / span 6 !important;
+}
+
+.odds-ends:nth-child(2) {
+  grid-column: 1/9 !important;
+  grid-row: 7 / span 6 !important;
+}
+
+.odds-ends:nth-child(3) {
+  grid-column: 1/9 !important;
+  grid-row: 13 / span 6 !important;
+}
+
+.odds-ends:nth-child(4) {
+  grid-column: 1/9 !important;
+  grid-row: 19 / span 6 !important;
+}
+
+.odds-ends a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Instagram photos responsive */
+.instagram {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.instagram img {
+  flex: 1 1 calc(33.333% - 0.5rem);
+  min-width: 60px;
+}
+
+/* Books responsive */
+.book {
+  max-width: 50px;
+  height: auto;
+}
+
+/* Growable content */
+.growable-content {
+  max-height: var(--max-height-start, 20rem);
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+.growable-content--expanded {
+  max-height: var(--max-height-end, 100rem);
+}
+
+/* Lists responsive */
+ul.list {
+  padding-left: 0;
+}
+
+ul.list li {
+  margin-bottom: 0.75rem;
+  word-wrap: break-word;
+}
+
+/* Links */
+a {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* External link icons */
+.external-link-icon {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-left: 0.25rem;
+}
+
+/* Touch targets for mobile */
+button,
+.growable-button,
+.quote-expand,
+a {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+a.work,
+a.quote {
+  min-height: auto;
+}
+
+/* Padding utilities mobile */
+.pa35 {
+  padding: 1.25rem;
+}
+
+.pb45 {
+  padding-bottom: 1.5rem;
+}
+
+.ph3 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.pv3 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+
+/* Small Tablets: 480px+ */
+/* ======================================== */
+@media screen and (min-width: 480px) {
+  
+  .grid {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .work {
+    min-height: 8rem;
+  }
+
+  .work img {
+    max-width: 70px;
+  }
+
+  .mazlo-phone,
+  .dwell,
+  .mercedes,
+  .curadora,
+  .rebox {
+    max-width: 70px;
+  }
+
+  .odds-ends-grid {
+    grid-template-columns: repeat(12, 1fr) !important;
+  }
+
+  .odds-ends:nth-child(1) {
+    grid-column: 1/7 !important;
+  }
+
+  .odds-ends:nth-child(2) {
+    grid-column: 7/13 !important;
+    grid-row: 1 / span 6 !important;
+  }
+
+  .odds-ends:nth-child(3) {
+    grid-column: 1/7 !important;
+    grid-row: 7 / span 6 !important;
+  }
+
+  .odds-ends:nth-child(4) {
+    grid-column: 7/13 !important;
+    grid-row: 7 / span 6 !important;
+  }
+}
+
+
+/* Tablets: 640px+ (40em) */
+/* ======================================== */
+@media screen and (min-width: 40em) {
+  
+  /* Grid 2 columns */
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .grid-item {
+    grid-column: var(--grid-col-m, 1);
+  }
+
+  .resume {
+    flex-direction: row;
+    align-items: center !important;
+  }
+
+  .resume .marquee {
+    margin-bottom: 0;
+  }
+
+  .work img {
+    max-width: 80px;
+  }
+
+  .mazlo-phone,
+  .dwell,
+  .mercedes,
+  .curadora,
+  .rebox {
+    max-width: 80px;
+  }
+
+  nav {
+    padding: 1.5rem 2rem !important;
+  }
+
+  .pa35 {
+    padding: 1.75rem;
+  }
+
+  .pb45 {
+    padding-bottom: 2rem;
+  }
+
+  /* Restore original grid for odds & ends */
+  .odds-ends-grid {
+    grid-template-columns: repeat(16, 1fr) !important;
+    grid-template-rows: repeat(14, 1.5rem);
+  }
+
+  .odds-ends:nth-child(1) {
+    grid-column: 1/9 !important;
+    grid-row: 1 / span 5 !important;
+  }
+
+  .odds-ends:nth-child(2) {
+    grid-column: 11/-2 !important;
+    grid-row: 4 / span 5 !important;
+  }
+
+  .odds-ends:nth-child(3) {
+    grid-column: 2/7 !important;
+    grid-row: 8/-2 !important;
+  }
+
+  .odds-ends:nth-child(4) {
+    grid-column: 9/-3 !important;
+    grid-row: 11/-1 !important;
+  }
+}
+
+
+/* Large Tablets / Small Desktops: 768px+ */
+/* ======================================== */
+@media screen and (min-width: 768px) {
+  
+  .work {
+    height: 8.5rem;
+  }
+
+  .work img {
+    max-width: 92px;
+  }
+
+  .mazlo-phone {
+    max-width: 78px;
+    height: 126px;
+  }
+
+  .dwell {
+    max-width: 121px;
+    height: 129px;
+  }
+
+  .mercedes {
+    max-width: 92px;
+    height: 112px;
+  }
+
+  .curadora {
+    max-width: 140px;
+    height: 95px;
+  }
+
+  .rebox {
+    max-width: 110px;
+    height: 83px;
+  }
+
+  .book {
+    max-width: 50px;
+    height: 77px;
+  }
+}
+
+
+/* Desktops: 960px+ (60em) */
+/* ======================================== */
+@media screen and (min-width: 60em) {
+  
+  /* Grid 3 columns */
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .grid-item {
+    grid-column: var(--grid-col-l, 1);
+  }
+
+  nav {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  h1, .f1 {
+    font-size: 3rem;
+  }
+
+  h2, .f2 {
+    font-size: 2.25rem;
+  }
+
+  .pa35 {
+    padding: 2rem;
+  }
+
+  .pb45 {
+    padding-bottom: 2.5rem;
+  }
+}
+
+
+/* Large Desktops: 1200px+ */
+/* ======================================== */
+@media screen and (min-width: 1200px) {
+  
+  .grid {
+    max-width: 1400px;
+    gap: 2.5rem;
+  }
+
+  .grid-item-content {
+    padding: 1.5rem;
+  }
+}
+
+
+/* Extra Large Desktops: 1440px+ */
+/* ======================================== */
+@media screen and (min-width: 1440px) {
+  
+  .grid {
+    max-width: 1600px;
+  }
+}
+
+
+/* Touch device optimizations */
+/* ======================================== */
+@media (hover: none) and (pointer: coarse) {
+  
+  /* Increase touch targets */
+  a, button, .quote, .growable-button {
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+  }
+
+  /* Disable hover effects on touch */
+  .hover-raise:hover,
+  .dim:hover,
+  .grow:hover {
+    transform: none;
+    opacity: 1;
+  }
+
+  /* Show all quote content on touch devices */
+  .quote .line-clamp {
+    -webkit-line-clamp: initial;
+    max-height: none;
+  }
+}
+
+
+/* Print styles */
+/* ======================================== */
+@media print {
+  
+  * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .grid {
+    display: block;
+  }
+
+  .grid-item {
+    page-break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+
+  a[href]:after {
+    content: " (" attr(href) ")";
+  }
+
+  .work:after {
+    content: none;
+  }
+}
+
+
+/* Reduced motion */
+/* ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hover-raise,
+  .grow,
+  .dim {
+    transform: none !important;
+  }
+}
+
+
+/* Dark mode support */
+/* ======================================== */
+@media (prefers-color-scheme: dark) {
+  
+  body:not(.light-mode) {
+    --bg-color: #0a0a0a;
+    --base-color: #f0f0f0;
+    --selection-bg: rgba(0, 102, 255, 0.3);
+    --selection-color: white;
+  }
+
+  body:not(.light-mode) .work,
+  body:not(.light-mode) .quote {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  body:not(.light-mode) nav {
+    background: rgba(10, 10, 10, 0.95);
+  }
+}
+
+
+/* High contrast mode */
+/* ======================================== */
+@media (prefers-contrast: high) {
+  
+  .work,
+  .quote {
+    border-width: 3px !important;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  button,
+  .growable-button {
+    border: 2px solid currentColor;
+  }
+}
+
+
+/* Landscape phone optimization */
+/* ======================================== */
+@media screen and (max-height: 480px) and (orientation: landscape) {
+  
+  nav {
+    padding: 0.5rem 1rem !important;
+  }
+
+  .grid {
+    margin-top: 1rem;
+  }
+
+  h1, .f1 {
+    font-size: 1.75rem;
+  }
+}
+
+
+/* Utility: Show/hide based on screen size */
+/* ======================================== */
+.mobile-only {
+  display: block;
+}
+
+.tablet-up {
+  display: none;
+}
+
+.desktop-up {
+  display: none;
+}
+
+@media screen and (min-width: 40em) {
+  .mobile-only {
+    display: none;
+  }
+  
+  .tablet-up {
+    display: block;
+  }
+}
+
+@media screen and (min-width: 60em) {
+  .desktop-up {
+    display: block;
+  }
+}
+
+
+/* Flexible images and media */
+/* ======================================== */
+img,
+video,
+picture,
+canvas,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+iframe {
+  max-width: 100%;
+}
+
+
+/* Prevent horizontal scroll */
+/* ======================================== */
+body {
+  overflow-x: hidden;
+}
+
+.grid,
+.grid-item,
+.grid-item-content {
+  max-width: 100%;
+  overflow-x: hidden;
 }
