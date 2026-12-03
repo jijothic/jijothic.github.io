@@ -100,7 +100,17 @@
       .project-facts { padding: 2.5rem 0 1rem; }
       .fact { border-top: 1px solid var(--tram-line); padding-top: .9rem; }
       .fact__label { display: block; margin-bottom: .35rem; color: #6c7377; font-family: ApercuMonoProRegular, monospace; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; }
-      .fact__value { margin: 0; font-size: 1.08rem; line-height: 1.35; }
+      .fact__value { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; line-height: 1.2; }
+
+      .palette-band { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 26rem; }
+      .palette-band__intro { background: var(--tram-cream); padding: 3.5rem 3rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1rem; }
+      .palette-band__badge { display: inline-block; padding: .4rem 1rem; border: 1px solid var(--tram-line); border-radius: 999px; font-family: ApercuMonoProRegular, monospace; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--tram-blue); }
+      .palette-band__intro h2 { margin: 0; color: var(--tram-blue); }
+      .palette-band__intro p { max-width: 26rem; margin: 0; color: #59636d; }
+      .palette-band__swatches { display: flex; flex-direction: column; }
+      .palette-swatch__item { flex: 1; display: flex; align-items: flex-start; justify-content: space-between; padding: 1.75rem 2rem; font-weight: 700; font-size: 1.15rem; }
+      .palette-swatch__item--dark { color: #fff; }
+      .palette-swatch__hex { font-family: ApercuMonoProRegular, monospace; font-size: .75rem; font-weight: 400; opacity: .65; }
 
       .work-section { margin: 5.25rem 0; }
       .section-label { margin: 0; color: var(--tram-blue); font-family: ApercuMonoProRegular, monospace; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; }
@@ -134,6 +144,9 @@
       .quote-band blockquote { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; font-size: clamp(1.8rem, 4vw, 3.35rem); line-height: 1.22; text-align: center; }
       .quote-band cite { display: block; margin-top: 1.5rem; color: #dfc6b0; font-family: ApercuMonoProRegular, monospace; font-size: .8rem; font-style: normal; letter-spacing: .05em; text-transform: uppercase; }
 
+      .work-credit { background: #f8f9fa; padding: 3rem 0; margin: 4rem 0; border-radius: 12px; }
+      .work-credit__employee { margin: 0 0 .5rem; font-size: .95rem; }
+
       .related-card { display: block; overflow: hidden; border-radius: 12px; color: inherit; text-decoration: none; }
       .related-card img { display: block; width: 100%; transition: transform .35s ease; }
       .related-card:hover img { transform: scale(1.025); }
@@ -159,6 +172,9 @@
         .media--contain { min-height: 0; }
         .strategy-panel { padding: 1.5rem; }
         .quote-band { padding: 3.5rem 0; }
+        .palette-band { grid-template-columns: 1fr; min-height: 0; }
+        .palette-band__intro { padding: 2.5rem 1.5rem; }
+        .palette-swatch__item { padding: 1.25rem 1.5rem; }
       }
     </style>
   </head>
@@ -168,7 +184,7 @@
         <a href="/" class="black no-underline normal pl2 itsmyname">George <span class="itsmyname-mack">jijothic</span><span class="dn"> Kibaru</span></a>
       </nav>
 
-      <main>
+      <main class="center">
         <section class="work-hero" aria-labelledby="case-title">
           <div class="case-grid">
             <div class="span-full">
@@ -267,6 +283,25 @@
           </div>
         </section>
 
+        <section class="palette-band" aria-labelledby="palette-title">
+          <div class="palette-band__intro">
+            <span class="palette-band__badge">Brand Idea</span>
+            <h2 id="palette-title" class="lh-title">Color palette</h2>
+            <p>The restrained, atmospheric colors that carry the brand across every touchpoint.</p>
+          </div>
+          <div class="palette-band__swatches">
+            <div class="palette-swatch__item palette-swatch__item--dark" style="background: var(--tram-blue)">
+              <span>Tram blue</span><span class="palette-swatch__hex">#073D6D</span>
+            </div>
+            <div class="palette-swatch__item" style="background: var(--tram-cream)">
+              <span>Station cream</span><span class="palette-swatch__hex">#F5EEE5</span>
+            </div>
+            <div class="palette-swatch__item" style="background: var(--tram-copper)">
+              <span>Filter copper</span><span class="palette-swatch__hex">#BB7D45</span>
+            </div>
+          </div>
+        </section>
+
         <section class="work-section" aria-labelledby="experience-title">
           <div class="case-grid">
             <div class="start-1 span-4"><h2 id="experience-title" class="section-label">Brand experience</h2></div>
@@ -298,6 +333,34 @@
           </div>
         </section>
 
+        <div class="divider" aria-hidden="true"></div>
+
+        <section class="work-section" aria-labelledby="cta-title">
+          <div class="case-grid">
+            <div class="start-1 span-4"><h2 id="cta-title" class="section-label">Let's talk</h2></div>
+            <div class="start-5 span-6">
+              <p class="section-copy">Want to build a brand people remember too?</p>
+              <p class="f6 ma0"><a href="/hello.html" class="black">Get in touch with George →</a></p>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <section class="work-credit" aria-label="Credits">
+          <div class="case-grid">
+            <div class="start-1 span-4"><p class="f6 ma0">Kudos to</p></div>
+            <div class="start-5 span-6">
+              <p class="work-credit__employee">Brand Strategy &amp; Naming / George Kibaru</p>
+              <p class="work-credit__employee">Visual Identity &amp; Packaging / George Kibaru</p>
+              <p class="work-credit__employee">Website Design / George Kibaru</p>
+              <p class="work-credit__employee">Client / Tram Cream Coffee</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider" aria-hidden="true"></div>
+
         <section class="work-section" aria-labelledby="related-title">
           <div class="case-grid">
             <div class="start-1 span-4"><h2 id="related-title" class="section-label">More work</h2></div>
@@ -313,7 +376,9 @@
             <li class="dib mr1 mb1 mb0-s"><a class="blue link" href="hello.html">Say hello</a></li>
             <li class="dib mr1"><a class="black link external-link" href="https://www.linkedin.com/in/george-kibaru-57a7b943/" target="_blank" rel="noopener">LinkedIn</a></li>
             <li class="dib mr1"><a class="black link external-link" href="https://twitter.com/cibaru" target="_blank" rel="noopener">Twitter</a></li>
+            <br class="w-100 dn-s" />
             <li class="dib mr1"><a class="black link external-link" href="https://dribbble.com/Cibaru" target="_blank" rel="noopener">Dribbble</a></li>
+            <li class="dib mr1"><a class="black link external-link" href="https://codepen.io/jijothic-the-looper" target="_blank" rel="noopener">CodePen</a></li>
             <li class="dib"><a class="black link external-link" href="https://instagram.com/prooctor" target="_blank" rel="noopener">Instagram</a></li>
           </ul>
         </div>

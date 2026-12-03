@@ -70,7 +70,7 @@
     <style>
       /* Custom styles for case study */
       .work-hero {
-        padding: 4rem 0 2rem;
+        padding: 5rem 0 2.5rem;
       }
 
       .work-hero__kicker a {
@@ -106,17 +106,15 @@
       }
 
       .highlight {
-        background: #f8f9fa;
-        padding: 1.5rem;
-        border-radius: 8px;
-        text-align: center;
-        margin: 1rem 0;
+        min-width: 7rem;
       }
 
       .highlight__title {
-        color: #2563eb;
-        font-weight: 600;
-        margin-bottom: 0.5rem;
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        margin: 0 0 0.35rem;
+        overflow-wrap: anywhere;
       }
 
       .hero-kicker {
@@ -138,25 +136,33 @@
       }
 
       .stats-row {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(1.5rem, 5vw, 3.5rem);
         text-align: center;
         margin: 0 0 1rem;
       }
 
-      .stats-row .highlight {
-        min-width: 0;
-        margin: 0;
-        background: transparent;
+      .color-panel {
+        padding: 5rem 1.5rem;
+        text-align: center;
       }
 
-      .highlight__title {
-        overflow-wrap: anywhere;
+      .color-panel--cream { background: #e3f4b6; }
+      .color-panel--sky { background: #97daff; }
+      .color-panel--sunset { background: #ff4b16; color: #fff; }
+
+      .color-panel__quote {
+        font-size: clamp(1.75rem, 4vw, 3rem);
+        font-weight: 700;
+        line-height: 1.2;
+        max-width: 44rem;
+        margin: 0 auto;
       }
 
       .work-section {
-        margin: 4rem 0;
+        margin: 5.5rem 0;
       }
 
       .image-wrap {
@@ -273,20 +279,20 @@
         }
 
         .stats-row {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .stats-row .highlight:last-child:nth-child(odd) {
-          grid-column: 1 / -1;
+          gap: 2rem;
         }
 
         .work-section {
-          margin: 2rem 0;
+          margin: 3rem 0;
         }
 
         .two-column-media {
           grid-template-columns: 1fr;
           gap: 1rem;
+        }
+
+        .color-panel {
+          padding: 3rem 1.25rem;
         }
       }
     </style>
@@ -301,7 +307,7 @@
     </nav>
 
     <!-- Main Content -->
-    <main>
+    <main class="center">
       <!-- Hero Section -->
       <section class="work-hero">
         <div class="case-grid">
@@ -340,10 +346,10 @@
       </section>
 
       <!-- Challenge and role -->
-      <section class="work-section">
+      <section class="work-section" aria-labelledby="challenge-title">
         <div class="case-grid">
           <div class="start-1 span-5">
-            <h2 class="f3 lh-title ma0">The challenge &amp; my role</h2>
+            <h2 id="challenge-title" class="f3 lh-title ma0">The challenge &amp; my role</h2>
             <div class="tag-wrapper">
               <span class="tag-pill">Brand strategy</span>
               <span class="tag-pill">Naming</span>
@@ -400,10 +406,10 @@
       <div class="divider case-grid"><div class="span-full"></div></div>
 
       <!-- Brand strategy and identity -->
-      <section class="work-section">
+      <section class="work-section" aria-labelledby="brand-strategy-title">
         <div class="case-grid">
           <div class="start-1 span-5">
-            <h2 class="f3 lh-title ma0">Brand strategy &amp; identity</h2>
+            <h2 id="brand-strategy-title" class="f3 lh-title ma0">Brand strategy &amp; identity</h2>
           </div>
           <div class="start-5 span-6">
             <p class="f4 lh-copy ma0">
@@ -415,20 +421,28 @@
         </div>
       </section>
 
-      <!-- Double image -->
+      <!-- Brand idea -->
       <section class="work-section">
         <div class="case-grid">
-          <div class="two-column-media span-full">
+          <div class="span-full">
             <div class="image-wrap">
               <img
                 src="/assets/cases/handled/6a18015c411443935b16864e_Handled%2002-p-1080.webp"
-                alt="Handled brand identity, color and typography"
+                alt="Brand idea: a bird's-eye view on onboarding and offboarding"
               />
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Color palette -->
+      <section class="work-section">
+        <div class="case-grid">
+          <div class="span-full">
             <div class="image-wrap">
               <img
                 src="/assets/cases/handled/6a18015c26b22fa10e751b00_Handled%2003-p-1080.webp"
-                alt="Jimmy, the Handled brand character"
+                alt="Handled brand color palette: greener grass, blue skies, soft clouds, red sunset"
               />
             </div>
           </div>
@@ -474,7 +488,7 @@
             <div class="image-wrap">
               <img
                 src="/assets/cases/handled/6a18015cacf41661f8698553_Handled%2004-p-1080.webp"
-                alt="Handled website introducing the problem"
+                alt="Handled pricing page shown on a laptop"
               />
             </div>
           </div>
@@ -506,7 +520,7 @@
             <div class="image-wrap">
               <img
                 src="/assets/cases/handled/6a18015cb9f7310475b3f628_Handled%2005-p-1080.webp"
-                alt="Handled social media templates"
+                alt="Handled branded merchandise, a cap with the H logo"
               />
             </div>
           </div>
@@ -518,7 +532,7 @@
         <div class="case-grid">
           <div class="span-full">
             <div class="image-wrap">
-              <img src="/assets/cases/handled/6a18015d9f26e0be24b3b1dd_Handled%2006-p-1080.webp" alt="Handled website homepage" />
+              <img src="/assets/cases/handled/6a18015d9f26e0be24b3b1dd_Handled%2006-p-1080.webp" alt="Handled street billboard campaign featuring the brand mascot" />
             </div>
           </div>
         </div>
@@ -529,7 +543,7 @@
         <div class="case-grid">
           <div class="span-full">
             <div class="image-wrap">
-              <img src="/assets/cases/handled/6a18015c4d077d0205fd4c78_Handled%2007-p-1080.webp" alt="Handled website detail pages" />
+              <img src="/assets/cases/handled/6a18015c4d077d0205fd4c78_Handled%2007-p-1080.webp" alt="Handled onboarding flow shown on a laptop" />
             </div>
           </div>
         </div>
@@ -538,10 +552,10 @@
       <div class="divider case-grid"><div class="span-full"></div></div>
 
       <!-- From brand to product -->
-      <section class="work-section">
+      <section class="work-section" aria-labelledby="product-title">
         <div class="case-grid">
           <div class="start-1 span-5">
-            <h2 class="f3 lh-title ma0">Product experience</h2>
+            <h2 id="product-title" class="f3 lh-title ma0">Product experience</h2>
           </div>
           <div class="start-5 span-6">
             <p class="f4 lh-copy ma0">
@@ -583,13 +597,18 @@
         </div>
       </section>
 
+      <!-- Pull quote -->
+      <section class="color-panel color-panel--sky">
+        <p class="color-panel__quote ma0">Onboarding and offboarding should feel handled, not complicated.</p>
+      </section>
+
       <div class="divider case-grid"><div class="span-full"></div></div>
 
       <!-- Result -->
-      <section class="work-section">
+      <section class="work-section" aria-labelledby="result-title">
         <div class="case-grid">
           <div class="start-1 span-5">
-            <h2 class="f3 lh-title ma0">Result</h2>
+            <h2 id="result-title" class="f3 lh-title ma0">Result</h2>
           </div>
           <div class="start-5 span-6">
             <p class="f4 lh-copy ma0">
@@ -602,10 +621,10 @@
       <div class="divider case-grid"><div class="span-full"></div></div>
 
       <!-- CTA -->
-      <section class="work-section">
+      <section class="work-section" aria-labelledby="cta-title">
         <div class="case-grid">
           <div class="start-1 span-5">
-            <h2 class="f3 lh-title ma0">Want to build a brand with a story too?</h2>
+            <h2 id="cta-title" class="f3 lh-title ma0">Want to build a brand with a story too?</h2>
           </div>
           <div class="start-5 span-6">
             <p class="f6 ma0">
@@ -618,7 +637,7 @@
       <div class="divider case-grid"><div class="span-full"></div></div>
 
       <!-- Credits -->
-      <section class="work-credit">
+      <section class="work-credit" aria-label="Credits">
         <div class="case-grid">
           <div class="span-2">
             <p class="f6 ma0">Kudos to</p>
@@ -635,7 +654,7 @@
       <div class="divider case-grid"><div class="span-full"></div></div>
 
       <!-- Related Work Section -->
-      <section class="work-section">
+      <section class="work-section" aria-label="Related work">
         <div class="case-grid">
           <div class="span-2">
             <p class="f6 grey-text ma0">Related work</p>

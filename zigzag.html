@@ -70,7 +70,7 @@
     <style>
       /* Custom styles for case study */
       .work-hero {
-        padding: 4rem 0 2rem;
+        padding: 5rem 0 2.5rem;
       }
 
       .work-hero__kicker a {
@@ -106,17 +106,15 @@
       }
 
       .highlight {
-        background: #f8f9fa;
-        padding: 1.5rem;
-        border-radius: 8px;
-        text-align: center;
-        margin: 1rem 0;
+        min-width: 7rem;
       }
 
       .highlight__title {
-        color: #2563eb;
-        font-weight: 600;
-        margin-bottom: 0.5rem;
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        margin: 0 0 0.35rem;
+        overflow-wrap: anywhere;
       }
 
       .hero-kicker {
@@ -138,25 +136,95 @@
       }
 
       .stats-row {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(1.5rem, 5vw, 3.5rem);
         text-align: center;
         margin: 0 0 1rem;
       }
 
-      .stats-row .highlight {
-        min-width: 0;
-        margin: 0;
-        background: transparent;
+      .color-panel {
+        padding: 5rem 1.5rem;
+        text-align: center;
       }
 
-      .highlight__title {
-        overflow-wrap: anywhere;
+      .color-panel--sky { background: #bbeef6; }
+      .color-panel--royal { background: #196bc1; color: #fff; }
+      .color-panel--coral { background: #f2d0cc; }
+
+      .color-panel__quote {
+        font-size: clamp(1.75rem, 4vw, 3rem);
+        font-weight: 700;
+        line-height: 1.2;
+        max-width: 44rem;
+        margin: 0 auto;
+      }
+
+      .palette-band {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        min-height: 26rem;
+      }
+
+      .palette-band__intro {
+        background: #f1f1ef;
+        padding: 3.5rem 3rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .palette-band__badge {
+        display: inline-block;
+        padding: 0.4rem 1rem;
+        border: 1px solid #ccc;
+        border-radius: 999px;
+        font-size: 0.8rem;
+      }
+
+      .palette-band__intro h2 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 2.75rem);
+      }
+
+      .palette-band__intro p {
+        max-width: 26rem;
+        margin: 0;
+        color: #555;
+      }
+
+      .palette-band__swatches {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .palette-swatch__item {
+        flex: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 1.75rem 2rem;
+        font-weight: 700;
+        font-size: 1.15rem;
+      }
+
+      .palette-swatch__item--dark {
+        color: #fff;
+      }
+
+      .palette-swatch__hex {
+        font-family: ApercuMonoProRegular, monospace;
+        font-size: 0.75rem;
+        font-weight: 400;
+        opacity: 0.65;
       }
 
       .work-section {
-        margin: 4rem 0;
+        margin: 5.5rem 0;
       }
 
       .image-wrap {
@@ -302,11 +370,11 @@
         }
 
         .stats-row {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 2rem;
         }
 
         .work-section {
-          margin: 2rem 0;
+          margin: 3rem 0;
         }
 
         .two-column-media {
@@ -316,6 +384,23 @@
 
         .quote-grid {
           grid-template-columns: 1fr;
+        }
+
+        .color-panel {
+          padding: 3rem 1.25rem;
+        }
+
+        .palette-band {
+          grid-template-columns: 1fr;
+          min-height: 0;
+        }
+
+        .palette-band__intro {
+          padding: 2.5rem 1.5rem;
+        }
+
+        .palette-swatch__item {
+          padding: 1.25rem 1.5rem;
         }
       }
     </style>
@@ -330,7 +415,7 @@
     </nav>
 
     <!-- Main Content -->
-    <main>
+    <main class="center">
       <!-- Hero Section -->
       <section class="work-hero">
         <div class="case-grid">
@@ -373,10 +458,10 @@
       </section>
 
       <!-- Challenge and role -->
-      <section class="work-section">
+      <section class="work-section" aria-labelledby="challenge-title">
         <div class="case-grid">
           <div class="start-1 span-5">
-            <h2 class="f3 lh-title ma0">The challenge &amp; my role</h2>
+            <h2 id="challenge-title" class="f3 lh-title ma0">The challenge &amp; my role</h2>
             <div class="tag-wrapper">
               <span class="tag-pill">App</span>
               <span class="tag-pill">Website</span>
@@ -405,6 +490,29 @@
             <p class="f4 lh-copy ma0">
               The team worked in bi-weekly sprints, using analytics and interviews with users to guide incremental improvements. This ongoing feedback loop helped us refine the app over time rather than treat the experience as a one-off redesign.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Color palette -->
+      <section class="palette-band" aria-labelledby="palette-title">
+        <div class="palette-band__intro">
+          <span class="palette-band__badge">Brand Idea</span>
+          <h2 id="palette-title" class="lh-title">Color palette</h2>
+          <p>The cheerful, playful colors carried through every screen of the app.</p>
+        </div>
+        <div class="palette-band__swatches">
+          <div class="palette-swatch__item" style="background: #bbeef6">
+            <span>Sky blue</span><span class="palette-swatch__hex">#BBEEF6</span>
+          </div>
+          <div class="palette-swatch__item palette-swatch__item--dark" style="background: #196bc1">
+            <span>Royal blue</span><span class="palette-swatch__hex">#196BC1</span>
+          </div>
+          <div class="palette-swatch__item palette-swatch__item--dark" style="background: #05704b">
+            <span>Forest green</span><span class="palette-swatch__hex">#05704B</span>
+          </div>
+          <div class="palette-swatch__item" style="background: #f2d0cc">
+            <span>Coral pink</span><span class="palette-swatch__hex">#F2D0CC</span>
           </div>
         </div>
       </section>
@@ -443,10 +551,10 @@
       <div class="divider case-grid"><div class="span-full"></div></div>
 
       <!-- Results -->
-      <section class="work-section">
+      <section class="work-section" aria-labelledby="result-title">
         <div class="case-grid">
           <div class="start-1 span-5">
-            <h2 class="f3 lh-title ma0">Result</h2>
+            <h2 id="result-title" class="f3 lh-title ma0">Result</h2>
           </div>
           <div class="start-5 span-6">
             <p class="f4 lh-copy ma0">
@@ -456,11 +564,16 @@
         </div>
       </section>
 
+      <!-- Pull quote -->
+      <section class="color-panel color-panel--royal">
+        <p class="color-panel__quote ma0">An unforgettable bond between countless puppies and their owners.</p>
+      </section>
+
       <!-- Testimonials -->
-      <section class="work-section">
+      <section class="work-section" aria-labelledby="testimonials-title">
         <div class="case-grid">
           <div class="start-1 span-5">
-            <h2 class="f3 lh-title ma0">What users say</h2>
+            <h2 id="testimonials-title" class="f3 lh-title ma0">What users say</h2>
           </div>
           <div class="span-full">
             <div class="quote-grid">
@@ -526,10 +639,10 @@
       <div class="divider case-grid"><div class="span-full"></div></div>
 
       <!-- CTA -->
-      <section class="work-section">
+      <section class="work-section" aria-labelledby="cta-title">
         <div class="case-grid">
           <div class="start-1 span-5">
-            <h2 class="f3 lh-title ma0">Want to turn your users into advocates too?</h2>
+            <h2 id="cta-title" class="f3 lh-title ma0">Want to turn your users into advocates too?</h2>
           </div>
           <div class="start-5 span-6">
             <p class="f6 ma0">
@@ -542,7 +655,7 @@
       <div class="divider case-grid"><div class="span-full"></div></div>
 
       <!-- Credits -->
-      <section class="work-credit">
+      <section class="work-credit" aria-label="Credits">
         <div class="case-grid">
           <div class="span-2">
             <p class="f6 ma0">Kudos to</p>
@@ -559,37 +672,37 @@
       <div class="divider case-grid"><div class="span-full"></div></div>
 
       <!-- Related Work Section -->
-      <section class="work-section">
+      <section class="work-section" aria-label="Related work">
         <div class="case-grid">
           <div class="span-2">
             <p class="f6 grey-text ma0">Related work</p>
           </div>
 
           <div class="start-5 span-7">
-            <h2 class="f2 lh-title ma0 grey-text">Curadora</h2>
-            <p class="f2 lh-title ma0">Hotel search for fans</p>
+            <h2 class="f2 lh-title ma0 grey-text">Tram Cream Coffee</h2>
+            <p class="f2 lh-title ma0">The emotional station, where every journey begins</p>
           </div>
 
           <div class="span-full">
-            <a href="/curadora.html" class="db">
+            <a href="/tram-cream-coffee.html" class="db">
               <div class="image-wrap">
-                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&h=800&fit=crop" alt="Curadora related work" />
+                <img src="/assets/cases/TramCreamCoffee/7dRLjZAF2k39LQWedP6752k2ag.webp" alt="Tram Cream Coffee related work" />
               </div>
             </a>
           </div>
 
           <div class="start-1 span-2">
             <p class="f6 mb2">
-              <span class="grey-text">Client:</span> Curadora
+              <span class="grey-text">Client:</span> Tram Cream Coffee
             </p>
             <p class="f6 mb2">
-              <span class="grey-text">Key Focus:</span> App Design
+              <span class="grey-text">Key Focus:</span> Brand identity
             </p>
           </div>
 
           <div class="start-5 span-6">
             <p class="f6 ma0">
-              <a href="/curadora.html" class="black">Read the full case study →</a>
+              <a href="/tram-cream-coffee.html" class="black">Read the full case study →</a>
             </p>
           </div>
         </div>
